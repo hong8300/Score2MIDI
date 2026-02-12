@@ -1,27 +1,30 @@
-# Score2MIDI (Audiveris only)
+# Score2MIDI
 
 ![UI Screenshot](cap.jpg)
 
-個人利用向けの「PDF楽譜 -> MIDI」Webアプリです。  
-**oemer は使用しません。Audiveris のみ使用します。**
+個人利用向けの「楽譜PDF/画像 -> MIDI」Webアプリです。
 
 ## 特徴
 
-- PDFのみ対応（画像は非対応）
-- PDFをページ単位で分割して変換可能（任意）
+- PDF / 画像に対応（jpg/png/tif など）
+- PDFはページ単位で分割して変換可能（任意）
 - 進捗バーと実行ログを表示
 - 分割時はページごとにMIDIを生成
 
 ## 前提
 
 - macOS
-- Miniconda 環境 `score2midi`（既存）
+- Miniconda（未導入の場合はインストール）
 - Audiveris インストール済み
   - 既定パス: `/Applications/Audiveris.app/Contents/MacOS/Audiveris`
 
-## セットアップ
+## 環境構築（Miniconda）
 
 ```bash
+# 例: Miniconda が未導入の場合は事前にインストール
+# https://docs.conda.io/en/latest/miniconda.html
+
+conda create -n score2midi python=3.12 -y
 conda activate score2midi
 pip install -r requirements.txt
 ```
@@ -38,15 +41,15 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 
 ## 使い方
 
-1. PDFをドラッグ&ドロップでアップロード
-2. 必要に応じて「PDFを1ページずつ分割して変換する」をON
+1. PDF または 画像をドラッグ&ドロップでアップロード
+2. PDFの場合は必要に応じて「PDFを1ページずつ分割して変換する」をON
 3. 「MIDIを生成」をクリック
 4. 完了後、MIDIをダウンロード
 
 ## UI機能
 
-- PDFドラッグ&ドロップアップロード（PDFのみ）
-- `PDFを1ページずつ分割して変換` チェックボックス
+- PDF/画像ドラッグ&ドロップアップロード
+- `PDFを1ページずつ分割して変換` チェックボックス（PDFのみ）
 - 変換中の進捗バー表示
 - 実行ログ表示（Audiveris の出力を含む）
 - 分割時はページごとのMIDIダウンロードリンクを表示

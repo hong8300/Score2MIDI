@@ -14,7 +14,7 @@ DATA_DIR = ROOT_DIR / "data"
 UPLOADS_DIR = DATA_DIR / "uploads"
 OUTPUTS_DIR = DATA_DIR / "outputs"
 
-ALLOWED_EXTENSIONS = {".pdf"}
+ALLOWED_EXTENSIONS = {".pdf", ".jpg", ".jpeg", ".png", ".tif", ".tiff"}
 MAX_LOG_LINES = 500
 
 WRITE_LOCK = threading.Lock()
@@ -25,7 +25,7 @@ class PipelineError(Exception):
 
 
 def _safe_filename(filename: str) -> str:
-    name = filename.strip() or "score.pdf"
+    name = filename.strip() or "score"
     safe = re.sub(r"[^A-Za-z0-9._-]", "_", name)
     return safe[:200]
 
@@ -108,7 +108,7 @@ def create_job(filename: str, content: bytes, split_pdf: bool) -> dict:
     safe_name = _safe_filename(filename)
     ext = Path(safe_name).suffix.lower()
     if ext not in ALLOWED_EXTENSIONS:
-        raise PipelineError(f"Unsupported extension: {ext}. Only PDF is supported.")
+        raise PipelineError(f"Unsupported extension: {ext}.")
 
     job_id = _build_job_id()
     job_dir = _job_dir(job_id)
@@ -129,6 +129,7 @@ def create_job(filename: str, content: bytes, split_pdf: bool) -> dict:
         "elapsed_sec": 0,
         "input_filename": filename,
         "input_path": str(input_path.resolve()),
+        "input_ext": ext,
         "split_pdf": split_pdf,
         "musicxml_path": "",
         "midi_path": "",
@@ -143,8 +144,8 @@ def create_job(filename: str, content: bytes, split_pdf: bool) -> dict:
     return payload
 
 
-def _process_single(input_pdf_path: str, audiveris_dir: Path, output_midi_path: Path, log) -> tuple[str, str, dict]:
-    musicxml_path = convert_with_audiveris(input_pdf_path, str(audiveris_dir), log_fn=log)
+def _process_single(input_path: str, audiveris_dir: Path, output_midi_path: Path, log) -> tuple[str, str, dict]:
+    musicxml_path = convert_with_audiveris(input_path, str(audiveris_dir), log_fn=log)
     if musicxml_path is None:
         raise PipelineError("Audiveris conversion failed")
 
@@ -166,6 +167,7 @@ def process_job(job_id: str) -> None:
     safe_name = _safe_filename(job["input_filename"])
     base_name = Path(safe_name).stem
     split_pdf = bool(job.get("split_pdf", False))
+    input_ext = job.get("input_ext", "")
 
     job_dir = _job_dir(job_id)
     audiveris_root = job_dir / "audiveris"
@@ -176,6 +178,10 @@ def process_job(job_id: str) -> None:
     try:
         _update_job(job_id, status="running", progress=10, stage="preprocess")
         log("変換を開始しました")
+
+        if split_pdf and input_ext != ".pdf":
+            log("PDF分割はPDFのみ対応のため、分割は無効化しました")
+            split_pdf = False
 
         if split_pdf:
             pages_dir = job_dir / "pages"

@@ -58,9 +58,7 @@ function renderResult(job) {
       <div class="mt-3 text-sm text-slate-200"><strong>ページ別 MIDI</strong></div>
       <div class="links">
         ${pageResults
-          .map(
-            (p) => `<a href="${p.download_urls.midi}">Page ${p.page} MIDI</a>`
-          )
+          .map((p) => `<a href="${p.download_urls.midi}">Page ${p.page} MIDI</a>`)
           .join("")}
       </div>
     `;
@@ -124,11 +122,13 @@ async function pollJob(jobId) {
 async function startConvert() {
   const file = fileInput.files?.[0];
   if (!file) {
-    setStatus("PDFファイルを選択してください", "error");
+    setStatus("ファイルを選択してください", "error");
     return;
   }
-  if (!file.name.toLowerCase().endsWith(".pdf")) {
-    setStatus("PDFのみ対応しています", "error");
+
+  const isPdf = file.name.toLowerCase().endsWith(".pdf");
+  if (!isPdf && splitPdfCheckbox.checked) {
+    setStatus("PDF以外はページ分割できません。チェックを外してください。", "error");
     return;
   }
 

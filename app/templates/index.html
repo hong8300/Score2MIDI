@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Score2MIDI (Audiveris)</title>
+    <title>Score2MIDI</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -41,11 +41,11 @@
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M4 6h16M4 12h16M4 18h16" />
               </svg>
-              Score Image to MIDI
+              Score to MIDI
             </div>
             <h1 class="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Score2MIDI</h1>
             <p class="mt-3 max-w-xl text-slate-300">
-              Audiveris 専用の個人向け変換アプリ。楽譜画像をドラッグ&ドロップすると、MusicXML と MIDI を生成します。
+              Audiveris を使った個人向け変換アプリ。楽譜の PDF / 画像 をドラッグ&ドロップすると、MusicXML と MIDI を生成します。
             </p>
             <div class="mt-4 flex flex-wrap items-center gap-2 text-sm text-slate-300">
               <span class="rounded-full border border-emerald-300/30 bg-emerald-400/10 px-3 py-1">Audiveris</span>
@@ -61,7 +61,7 @@
         <section class="mt-6 grid gap-6 lg:grid-cols-3">
           <div class="rounded-2xl border border-white/10 bg-slate-900/70 p-4 lg:col-span-2">
             <label class="dropzone group block rounded-2xl border-2 border-dashed border-brand-100/40 bg-gradient-to-b from-brand-100/10 to-transparent p-6 transition" id="dropzone" for="score-file">
-              <input id="score-file" name="file" type="file" accept=".pdf" hidden />
+              <input id="score-file" name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff" hidden />
               <div class="flex flex-col items-center justify-center gap-3 text-center">
                 <div class="rounded-2xl bg-brand-500/20 p-3 text-brand-100">
                   <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -70,11 +70,10 @@
                   </svg>
                 </div>
                 <div class="text-xl font-bold">ファイルをドラッグ&ドロップ</div>
-                <div class="text-sm text-slate-300">またはクリックして選択 (PDFのみ)</div>
+                <div class="text-sm text-slate-300">またはクリックして選択 (PDF/画像)</div>
                 <div id="selected-file" class="w-full max-w-xl rounded-xl border border-white/10 bg-slate-800/80 px-4 py-2 text-sm text-slate-300">未選択</div>
               </div>
             </label>
-
 
             <label class="mt-4 flex items-center gap-2 text-sm text-slate-200">
               <input id="split-pdf" type="checkbox" class="h-4 w-4 rounded border-white/30 bg-slate-800 text-brand-500 focus:ring-brand-500" />
