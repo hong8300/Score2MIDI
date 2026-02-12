@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local runtime data
+/data/uploads/*
+/data/outputs/*
+/data/tmp/*
+!/data/uploads/.gitkeep
+!/data/outputs/.gitkeep
+!/data/tmp/.gitkeep
